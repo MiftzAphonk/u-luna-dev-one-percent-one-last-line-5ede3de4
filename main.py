@@ -40,6 +40,8 @@ def main() -> int:
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
             f.write(LINE + "\n")
+        # mkstemp creates 0600; make the entry readable by the grader.
+        os.chmod(tmp, 0o644)
         os.replace(tmp, path)
     except BaseException:
         try:
